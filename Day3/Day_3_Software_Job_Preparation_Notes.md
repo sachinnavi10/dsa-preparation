@@ -132,16 +132,16 @@ both keys and values.
 
 ### DSA Concepts to Remember
 
-  Concept       Meaning
-  ------------- ---------------------------------------------------
-  Mutable       Can be changed after creation
-  Immutable     Cannot be changed after creation
-  `break`       Stops the loop immediately
-  `continue`    Skips the current iteration and moves to the next
-  `return`      Exits a function and sends a value back
-  `.keys()`     Returns dictionary keys
-  `.values()`   Returns dictionary values
-  `.items()`    Returns key-value pairs
+| Concept | Meaning |
+| --- | --- |
+| Mutable | Can be changed after creation |
+| Immutable | Cannot be changed after creation |
+| `break` | Stops the loop immediately |
+| `continue` | Skips the current iteration and moves to the next |
+| `return` | Exits a function and sends a value back |
+| `.keys()` | Returns dictionary keys |
+| `.values()` | Returns dictionary values |
+| `.items()` | Returns key-value pairs |
 
 ## 3. Python Interview Preparation
 
