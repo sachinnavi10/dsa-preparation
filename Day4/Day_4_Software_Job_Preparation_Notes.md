@@ -12,27 +12,34 @@ APIs, FastAPI fundamentals, and a small FastAPI practical exercise.
 
 **Score: 8/10 (80%)**
 
-  Question                       Working           Answer
-  ------------------------------ ----------------- --------------
-  Boys:girls = 4:3; 40 boys      40 ÷ 4 × 3        30 girls
-  Ratio 5:7; sum 60              60 ÷ 12 × 5       25 (smaller)
-  Milk:water = 3:2; total 25 L   25 ÷ 5 × 3        15 L milk
-  Ratio 2:5; smaller = 18        18 ÷ 2 × 5        45 (larger)
-  ₹800 divided 3:5               800 ÷ 8 × 5       ₹500 (Amit)
-  Boys:girls = 5:4; total 36     36 ÷ 9 × 5        20 boys
-  Ratio 7:9; difference 10       10 ÷ 2 × 7        35 (smaller)
-  Milk:water = 4:1; milk 20 L    20 ÷ 4 × 1        5 L water
-  Father:son = 5:2; father 40    40 ÷ 5 × 2        16 years
-  Milk 10 L, water 5 L           10:5 simplified   2:1
+| Question | Working | Answer |
+|---|---|---:|
+| Boys:girls = 4:3 and boys = 40 | `40 ÷ 4 × 3` | 30 girls |
+| Ratio = 5:7 and total = 60 | `60 ÷ (5 + 7) × 5` | 25 (smaller) |
+| Milk:water = 3:2 and total = 25 L | `25 ÷ (3 + 2) × 3` | 15 L milk |
+| Ratio = 2:5 and smaller value = 18 | `18 ÷ 2 × 5` | 45 (larger) |
+| ₹800 divided in the ratio 3:5 | `800 ÷ (3 + 5) × 5` | ₹500 |
+| Boys:girls = 5:4 and total = 36 | `36 ÷ (5 + 4) × 5` | 20 boys |
+| Ratio = 7:9 and difference = 10 | `10 ÷ (9 - 7) × 7` | 35 (smaller) |
+| Milk:water = 4:1 and milk = 20 L | `20 ÷ 4 × 1` | 5 L water |
+| Father:son = 5:2 and father = 40 years | `40 ÷ 5 × 2` | 16 years (son) |
+| 10 L milk and 5 L water | `10:5 simplified` | 2:1 |
 
-**Key formulas** - Total parts = sum of ratio parts. - One part = total
-quantity ÷ total parts. - Required share = one part × the required ratio
-part. - For difference questions, difference in parts = larger ratio
-part − smaller ratio part. - Simplify ratios by dividing both terms by
-their highest common factor.
+### Key formulas
 
-**Revision:** Pay special attention to mixture questions and identify
-whose/component's share is being asked.
+- **Total parts** = sum of the ratio parts.
+- **One part** = total quantity ÷ total parts.
+- **Required share** = one part × the required ratio part.
+- For difference questions:
+  `difference in parts = larger ratio part - smaller ratio part`.
+- Simplify a ratio by dividing both terms by their highest common
+  factor.
+- In mixture questions, identify clearly whether the question asks for
+  milk, water, the smaller share, the larger share, or another
+  component.
+
+**Revision tip:** Read mixture questions carefully and confirm which
+component's share must be calculated.
 
 ## 2. DSA -- Lists, Dictionaries, Sets, and Hashing
 
@@ -186,44 +193,38 @@ Example: `employee_id` can be the primary key in an Employees table.
 
 ### SQL JOIN types
 
-  -----------------------------------------------------------------------
-  JOIN                                Meaning
-  ----------------------------------- -----------------------------------
-  INNER JOIN                          Returns rows with matching values
-                                      in both tables.
+| JOIN type | Meaning |
+|---|---|
+| `INNER JOIN` | Returns only rows with matching values in both tables. |
+| `LEFT JOIN` | Returns all rows from the left table and matching rows from the right table. |
+| `RIGHT JOIN` | Returns all rows from the right table and matching rows from the left table. |
+| `FULL OUTER JOIN` | Returns matching and non-matching rows from both tables. |
 
-  LEFT JOIN                           Returns all rows from the left
-                                      table and matching rows from the
-                                      right table.
+When a matching row does not exist, columns from the table without a
+match are returned as `NULL`.
 
-  RIGHT JOIN                          Returns all rows from the right
-                                      table and matching rows from the
-                                      left table.
+``` sql
+-- Rows that match in both tables
+SELECT *
+FROM employees e
+INNER JOIN departments d
+    ON e.department_id = d.department_id;
 
-  FULL OUTER JOIN                     Returns matching and non-matching
-                                      rows from both tables.
-  -----------------------------------------------------------------------
-
-When there is no matching row, columns from the other table are returned
-as `NULL`.
+-- All departments, including departments with no matching employee
+SELECT *
+FROM departments d
+LEFT JOIN employees e
+    ON d.department_id = e.department_id;
+```
 
 ### DELETE vs TRUNCATE vs DROP
 
-  -----------------------------------------------------------------------
-  Feature           DELETE            TRUNCATE          DROP
-  ----------------- ----------------- ----------------- -----------------
-  Effect            Removes selected  Removes all rows  Removes the table
-                    rows (or all rows                   
-                    if no filter)                       
-
-  `WHERE`           Supported         Not supported     Not applicable
-
-  Table structure   Remains           Remains           Removed
-
-  Rollback          Depends on        Depends on        Depends on
-                    transaction and   database and      database and
-                    database          transaction       transaction
-  -----------------------------------------------------------------------
+| Feature | `DELETE` | `TRUNCATE` | `DROP` |
+|---|---|---|---|
+| Effect | Removes selected rows, or all rows if no filter is given | Removes all rows | Removes the table and its structure |
+| `WHERE` clause | Supported | Not supported | Not applicable |
+| Table structure | Remains | Remains | Removed |
+| Rollback behavior | Depends on the transaction and database | Depends on the transaction and database | Depends on the transaction and database |
 
 Examples:
 
